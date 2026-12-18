@@ -130,9 +130,7 @@ public class SolvablePromise<T> extends AbstractPromise<T> {
     }
 
     public boolean solve(final Try<T> response) {
-        synchronized (future) {
-            return this.future.solve(response);
-        }
+        return this.future.solve(response);
     }
 
     //

@@ -91,12 +91,16 @@ public class SolvableFuture<T> implements Future<T> {
         synchronized (this) {
             if (this.status.compareAndSet(SolvableFuture.Status.WAITING, SolvableFuture.Status.SOLVED)) {
                 this.responseReference.set(response);
-                this.callbackOnComplete.accept(response);
-                this.notifyAll();
-                return true;
             } else {
                 return false;
             }
+        }
+
+        this.callbackOnComplete.accept(response);
+
+        synchronized (this) {
+            this.notifyAll();
+            return true;
         }
     }
 
